@@ -34,7 +34,7 @@ have() {
 log_line() {
   local level="$1"
   shift
-  printf '%s [%-5s] %s\n' "$(now_utc)" "$level" "$*"
+  printf '%s [%-5s] %s\n' "$(now_utc)" "$level" "$*" >&2
 }
 
 log_info() {
@@ -284,17 +284,18 @@ resolve_repo_slug() {
     printf '%s\n' "$GITHUB_REPO_SLUG"
     return 0
   fi
-  local remote
+  local remote host path owner name
   remote="$(git -C "$REPO_DIR" remote get-url origin 2>/dev/null || true)"
   if [[ -n "$remote" ]]; then
     remote="${remote%.git}"
-    remote="${remote##*:}"
-    remote="${remote##*/}"
-    local owner
-    owner="$(printf '%s' "$remote" | cut -d/ -f1)"
-    local name
-    name="$(printf '%s' "$remote" | cut -d/ -f2)"
-    if [[ -n "$owner" && -n "$name" ]]; then
+    remote="${remote#*://}"
+    remote="${remote##*@}"
+    remote="${remote//:/}"
+    host="${remote%%/*}"
+    path="${remote#*/}"
+    owner="$(printf '%s' "$path" | awk -F/ '{print $(NF-1)}')"
+    name="$(printf '%s' "$path" | awk -F/ '{print $NF}')"
+    if [[ "$host" == *.* && -n "$owner" && -n "$name" && "$owner" != "$name" ]]; then
       GITHUB_REPO_SLUG="${owner}/${name}"
       printf '%s\n' "$GITHUB_REPO_SLUG"
       return 0

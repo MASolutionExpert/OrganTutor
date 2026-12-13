@@ -20,6 +20,7 @@ env:
   AWS_ENDPOINT_URL: "http://localhost:9100"
   SMTP_EMAIL_FROM: "noreply@lms.selleo.app"
   SEED_MANAGE_DB_ROLE: "true"
+  SEED_APP_DB_PASSWORD: "test_app_password"
 
 on:
   workflow_call:
@@ -257,7 +258,7 @@ jobs:
           NODE_ENV: test
           MODE: test
           E2E: "true"
-          LMS_DATABASE_URL: postgresql://lms_app_user:replace_with_strong_password@localhost:54321/test_db
+          LMS_DATABASE_URL: postgresql://lms_app_user:test_app_password@localhost:54321/test_db
           SCORM_CONTENT_ORIGIN: https://scorm.localhost:5443
           DISABLE_RATE_LIMITING: "true"
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
@@ -274,7 +275,7 @@ jobs:
           for name in NODE_ENV MODE E2E CI GITHUB_ACTIONS \
             DATABASE_URL LMS_DATABASE_URL REDIS_URL \
             JWT_SECRET JWT_REFRESH_SECRET JWT_EXPIRATION_TIME \
-            CORS_ORIGIN SCORM_CONTENT_ORIGIN DISABLE_RATE_LIMITING SEED_MANAGE_DB_ROLE \
+            CORS_ORIGIN SCORM_CONTENT_ORIGIN DISABLE_RATE_LIMITING SEED_MANAGE_DB_ROLE SEED_APP_DB_PASSWORD \
             EMAIL_ADAPTER SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD SMTP_EMAIL_FROM \
             AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_BUCKET_NAME AWS_ENDPOINT_URL \
             STRIPE_SECRET_KEY STRIPE_PUBLISHABLE_KEY STRIPE_WEBHOOK_SECRET \
