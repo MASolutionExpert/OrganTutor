@@ -34,7 +34,6 @@ jobs:
 
       - name: Check the server settings
         id: server
-        needs: [channel]
         if: steps.channel.outputs.ready == 'true'
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
