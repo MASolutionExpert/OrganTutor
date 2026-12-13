@@ -65,3 +65,6 @@ apps/web/app/components/ui
 # Release film skill: its generic files are kept identical to the skill's source copy, so they are synced, not
 # reformatted
 .agents/skills/release-film
+
+# Handlebars templates: Prettier cannot parse them and would break the template syntax
+packages/ui/turbo/generators/templates

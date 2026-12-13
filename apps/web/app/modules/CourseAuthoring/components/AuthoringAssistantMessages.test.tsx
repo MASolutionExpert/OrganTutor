@@ -1948,7 +1948,7 @@ describe("AuthoringAssistantMessages", () => {
                     "",
                     "Sources:",
                     "- [OrganTutor docs](https://docs.mentingo.com/onboarding)",
-                    "- https://www.mentingo.com/blog/onboarding",
+                    "- https://www.organ-tutor.com/blog/onboarding",
                     "- [OrganTutor docs](https://docs.mentingo.com/onboarding)",
                   ].join("\n"),
                 },
