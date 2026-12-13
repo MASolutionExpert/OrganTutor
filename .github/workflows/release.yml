@@ -1,6 +1,8 @@
 name: Release
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       channel:
@@ -20,6 +22,10 @@ permissions:
   contents: write
   packages: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Publish the release
@@ -33,7 +39,7 @@ jobs:
       - name: Read the registry and the channel
         id: setup
         env:
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: ${{ inputs.channel || 'prerelease' }}
           OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
@@ -45,7 +51,7 @@ jobs:
       - name: Compute the version
         id: version
         env:
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: ${{ inputs.channel || 'prerelease' }}
           BASE: ${{ inputs.base }}
         run: |
           set -euo pipefail

@@ -261,10 +261,10 @@ jobs:
           LMS_DATABASE_URL: postgresql://lms_app_user:test_app_password@localhost:54321/test_db
           SCORM_CONTENT_ORIGIN: https://scorm.localhost:5443
           DISABLE_RATE_LIMITING: "true"
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-          STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
-          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
-          MASTER_KEY: ${{ secrets.MASTER_KEY }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY || 'test_secret' }}
+          STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_PUBLISHABLE_KEY || 'test_secret' }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET || 'test_secret' }}
+          MASTER_KEY: ${{ secrets.MASTER_KEY || '+iFu6dFP3uc8WFAB22Ebhh9GJjnmrv/bLxOv3L/n3zw=' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           LUMA_API_KEY: ${{ secrets.LUMA_API_KEY }}
           LUMA_BASE_URL: ${{ secrets.LUMA_BASE_URL }}
