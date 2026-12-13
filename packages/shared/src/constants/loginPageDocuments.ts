@@ -1,0 +1,1 @@
+export const MAX_LOGIN_PAGE_DOCUMENTS = 3;

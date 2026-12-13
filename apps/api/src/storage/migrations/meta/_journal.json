@@ -1,0 +1,1966 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1733913674048,
+      "tag": "0000_the_empire_strikes_back",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1733915188531,
+      "tag": "0001_create_scorm_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1734361149627,
+      "tag": "0002_add_is_scorm_course_field",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1734419608219,
+      "tag": "0003_add_question_missing_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1734960126182,
+      "tag": "0004_add_chapter_id_to_student_lesson_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1735027876543,
+      "tag": "0005_rename_column_position_to_display_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1735305032335,
+      "tag": "0006_incerase_lesson_description_characters_count",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1735549766763,
+      "tag": "0007_add_matched_word_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1735647659585,
+      "tag": "0008_add_scale_answer_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1735657697342,
+      "tag": "0009_add_not_null_chapter_id_in_student_lesson_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1735821625505,
+      "tag": "0010_add_isExternal_lesson_field",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1736261480672,
+      "tag": "0011_remove_photo_question_type_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1736901318915,
+      "tag": "0012_remove_is_published_from_chapters_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1743173029514,
+      "tag": "0013_change_type_of_description_column_in_lessons",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1749111686023,
+      "tag": "0014_groups_table_created",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1751543301194,
+      "tag": "0015_change_user_role_from_teacher_to_content_creator",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1751893830304,
+      "tag": "0016_rename_description_to_characteristic_in_groups_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1752579184297,
+      "tag": "0017_added_ai_mentor_lesson_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1752838260504,
+      "tag": "0018_add_reminder_count_to_create_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1752851872430,
+      "tag": "0019_add_avatar_refence_to_user",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1753182955757,
+      "tag": "0020_create_settings_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1753354688438,
+      "tag": "0021_added_ai_student_interaction_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1753429812887,
+      "tag": "0022_add_attempts_and_isQuizPassed_in_student_lesson_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1753429944225,
+      "tag": "0023_add_thresholdScore_attemptsLimit_quizCooldown_in_lessons",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1753781750307,
+      "tag": "0024_add_unique_constraint_to_group_users_user_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1753858958553,
+      "tag": "0025_update_settings_with_unregistered_user_courses_accessibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1753950885786,
+      "tag": "0026_add_platform_logo_to_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1754398337098,
+      "tag": "0027_add_default_sso_enforce_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1754471678391,
+      "tag": "0028_add_is_started_field_to_studentLessonProgress_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1756472389374,
+      "tag": "0029_replace_isPublished_with_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1757585663293,
+      "tag": "0030_add_certificates_table_and_course_certificate_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1757585714926,
+      "tag": "0031_add_default_certificate_background_image_to_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1757940824380,
+      "tag": "0032_add_adminFinishedCourseNotification_to_admin_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1758022089452,
+      "tag": "0033_add_announcement_connected_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1758623644922,
+      "tag": "0034_add_stripe_data_to_course_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1758638212071,
+      "tag": "0035_add_pg_vector",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1758638231151,
+      "tag": "0036_added_rag_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1758708809061,
+      "tag": "0037_add_default_course_currency_setting",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1758718286824,
+      "tag": "0038_change_option_text_to_text_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1759307692136,
+      "tag": "0039_add_lesson_resources_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1759330427110,
+      "tag": "0040_added_secrets_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1759735638660,
+      "tag": "0041_added_invite_only_registration_setting",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1759745917269,
+      "tag": "0042_add_primary_color_to_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1760524841663,
+      "tag": "0043_add_contrast_color_to_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1760528662867,
+      "tag": "0044_add_platform_simple_logo_to_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1761552959620,
+      "tag": "0045_add_user_onboarding_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1761553007781,
+      "tag": "0046_create_onboarding_records_for_existing_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1761919146339,
+      "tag": "0047_added_ai_mentor_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1762164850617,
+      "tag": "0048_bump_text_fields_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1762507996209,
+      "tag": "0049_add_missing_properties_to_user_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1762761933381,
+      "tag": "0050_added_email_invite_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1763478410639,
+      "tag": "0051_add_config_warning_dissmised_property_to_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1764078304253,
+      "tag": "0052_add_deletedAt_to_users_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1764158826115,
+      "tag": "0053_add_enrolled_by_group_id_and_group_courses_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1764335280537,
+      "tag": "0054_add_settings_to_courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1764583536635,
+      "tag": "0055_removed_unique_constraint_from_group_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1764598312293,
+      "tag": "0056_added_enrollment_status_to_student_courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1764674932236,
+      "tag": "0057_added_name_and_avatar_reference_to_ai_mentor",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1764757616433,
+      "tag": "0058_create_json_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1764757640886,
+      "tag": "0059_transfer_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1764757673422,
+      "tag": "0060_drop_and_rename_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1764757719707,
+      "tag": "0061_added_locales_to_courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1764886686343,
+      "tag": "0062_add_activity_logs_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1765362755221,
+      "tag": "0063_added_multi_language_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1765362782624,
+      "tag": "0064_added_course_completion_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1765397720146,
+      "tag": "0065_added_qa_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1765397743198,
+      "tag": "0066_added_qa_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1765451091424,
+      "tag": "0067_activity_logs_drop_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1765817185748,
+      "tag": "0068_create_lesson_learning_time_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1765981626811,
+      "tag": "0069_add_central_resources_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1765981661766,
+      "tag": "0070_add_news_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1765998441888,
+      "tag": "0071_added_articles_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1766136948319,
+      "tag": "0072_add_is_mandatory_and_due_date_columns_to_group_courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1766149067829,
+      "tag": "0073_add_news_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1766149078133,
+      "tag": "0074_add_articles_global_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1766501031903,
+      "tag": "0075_migrate_lesson_resources_to_resources",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1766501075557,
+      "tag": "0076_migrate_presentation_and_video_to_text",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1767040447457,
+      "tag": "0077_drop_lesson_resources",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1768403653906,
+      "tag": "0078_add_fulltext_search_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1769008387852,
+      "tag": "0079_add_course_slugs",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1769086016791,
+      "tag": "0080_add_tenants_table_with_references",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1769086105900,
+      "tag": "0081_backfill_tenant_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1769165716064,
+      "tag": "0082_add_not_null_to_all_tenant_references",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1769173708925,
+      "tag": "0083_enable_tenant_rls_for_every_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1769611061291,
+      "tag": "0084_add_tenant_id_indexes_for_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1769852727924,
+      "tag": "0085_add_default_modern_courses_view_setting",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1770026130716,
+      "tag": "0086_add_magic_link_tokens_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1770026209126,
+      "tag": "0087_enable_tenant_rls_for_magic_link_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1770207572794,
+      "tag": "0088_add_is_managing_field_to_tenants_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1770214549246,
+      "tag": "0089_make_categories_unique_per_tenant",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1770805700361,
+      "tag": "0090_add_outbox_events_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1770805704949,
+      "tag": "0091_enable_tenant_rls_for_outbox_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1771488018937,
+      "tag": "0092_add_integration_api_keys_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1771488032516,
+      "tag": "0093_enable_tenant_rls_for_integration_api_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1771935043458,
+      "tag": "0094_add_master_course_export_tables_and_course_origin_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1772182402684,
+      "tag": "0095_add_support_sessions_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1772457423678,
+      "tag": "0096_backfill_course_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1772619505961,
+      "tag": "0097_add_student_mode_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1772653268592,
+      "tag": "0098_enable_tenant_rls_for_student_mode_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1773663135119,
+      "tag": "0099_add_registration_form_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1773663138647,
+      "tag": "0100_enable_tenant_rls_for_customizable_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1774007927210,
+      "tag": "0101_added_voice_mode_ai_mentor",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1774521049823,
+      "tag": "0102_add_login_failed_action_type_to_activity_logs",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1775175436517,
+      "tag": "0103_add_permissions_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1775175486959,
+      "tag": "0104_enable_tenant_rls_for_permissions_related_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1775175621935,
+      "tag": "0105_backfill_permission_user_roles_from_users_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1775175761020,
+      "tag": "0106_drop_roles_column_from_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1776758098656,
+      "tag": "0107_add_indexes_to_tokens_and_rename_columns_to_token_hash",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1776759669658,
+      "tag": "0108_extend_references_length_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1777303796631,
+      "tag": "0109_secret_name_unique_per_tenant",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1777884464530,
+      "tag": "0110_drop_scorm_foreign_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1777884640666,
+      "tag": "0111_implement_scorm_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1778147276275,
+      "tag": "0112_scorm_packages_language",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1778507684737,
+      "tag": "0113_add_learning_path_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1778507748466,
+      "tag": "0114_enable_tenant_rls_for_learning_paths_related_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1778743735248,
+      "tag": "0115_add_course_chat_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1778743755720,
+      "tag": "0116_enable_missing_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1778879794845,
+      "tag": "0117_delete_phantom_content_lesson_resource_usages",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1778883025264,
+      "tag": "0118_backfill_blank_answer_markers",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1779092831342,
+      "tag": "0119_quiz_attempts_lesson_cascade",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1779195246129,
+      "tag": "0120_cyclic_course_certificates",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1779196011885,
+      "tag": "0121_backfill_certificate_issued_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1779701857890,
+      "tag": "0122_add_group_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1779701863849,
+      "tag": "0123_backfill_group_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1779701879910,
+      "tag": "0124_drop_group_text_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1779701922574,
+      "tag": "0125_rename_group_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1779713906325,
+      "tag": "0126_add_announcement_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1779713916558,
+      "tag": "0127_backfill_announcement_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1779714011891,
+      "tag": "0128_drop_announcement_text_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1779716265564,
+      "tag": "0129_rename_announcement_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1779827843545,
+      "tag": "0130_add_category_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1779827854243,
+      "tag": "0131_backfill_category_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1779827884056,
+      "tag": "0132_drop_category_text_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1779827903915,
+      "tag": "0133_rename_category_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1779892853325,
+      "tag": "0134_add_live_training_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1779892885630,
+      "tag": "0135_backfill_live_training_max_parallel_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1779896998213,
+      "tag": "0136_add_scheduled_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1780401336166,
+      "tag": "0137_enable_live_training_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1780411668771,
+      "tag": "0138_add_group_course_calendar_event_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1780411673600,
+      "tag": "0139_backfill_group_course_due_date_calendar_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1780483850390,
+      "tag": "0140_dedupe_calendar_event_uids",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1780516533407,
+      "tag": "0141_unique_calendar_event_tenant_uid",
+      "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1780998251819,
+      "tag": "0142_backfill_content_lesson_image_nodes",
+      "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1781005818035,
+      "tag": "0143_add_luma_course_generation_syncs",
+      "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1781005825417,
+      "tag": "0144_enable_luma_course_generation_syncs_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1781704492260,
+      "tag": "0145_add_search_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1781704501470,
+      "tag": "0146_backfill_search_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1781704515073,
+      "tag": "0147_enable_search_documents_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1782126171226,
+      "tag": "0148_add_users_import_activity_action",
+      "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1782128282522,
+      "tag": "0149_add_support_session_target_user",
+      "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1782136299383,
+      "tag": "0150_add_lesson_video_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1782136304580,
+      "tag": "0151_enable_lesson_video_progress_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1782200564873,
+      "tag": "0152_tenant_scoped_user_email_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1782306226614,
+      "tag": "0153_add_password_email_activity_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1782719103867,
+      "tag": "0154_add_ai_mentor_lesson_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1782719113159,
+      "tag": "0155_backfill_ai_mentor_lesson_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1782719158040,
+      "tag": "0156_drop_ai_mentor_lesson_text_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1782719204356,
+      "tag": "0157_rename_ai_mentor_lesson_translation_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 158,
+      "version": "7",
+      "when": 1782742112226,
+      "tag": "0158_drop_activity_log_action_type_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 159,
+      "version": "7",
+      "when": 1782810155245,
+      "tag": "0159_normalize_chapter_freemium_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1783341472909,
+      "tag": "0160_backfill_lesson_completion_from_localized_video_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1783673985611,
+      "tag": "0161_add_require_password_change_field",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1784109199035,
+      "tag": "0162_add_ai_judge_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1784109252645,
+      "tag": "0163_backfill_ai_judge_task_goals",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1784109254568,
+      "tag": "0164_enable_ai_judge_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "7",
+      "when": 1784110370014,
+      "tag": "0165_drop_ai_mentor_completion_conditions",
+      "breakpoints": true
+    },
+    {
+      "idx": 166,
+      "version": "7",
+      "when": 1784276853950,
+      "tag": "0166_add_course_statistics_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 167,
+      "version": "7",
+      "when": 1784540972336,
+      "tag": "0167_add_ai_mentor_name_translation_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 168,
+      "version": "7",
+      "when": 1784541112836,
+      "tag": "0168_backfill_ai_mentor_name_translation_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 169,
+      "version": "7",
+      "when": 1784541141829,
+      "tag": "0169_drop_ai_mentor_name_text_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 170,
+      "version": "7",
+      "when": 1784541162859,
+      "tag": "0170_rename_ai_mentor_name_translation_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "7",
+      "when": 1784632017943,
+      "tag": "0171_add_announcement_audience",
+      "breakpoints": true
+    },
+    {
+      "idx": 172,
+      "version": "7",
+      "when": 1784632025156,
+      "tag": "0172_map_announcement_audience_and_repair_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1784632054907,
+      "tag": "0173_remove_announcement_is_everyone",
+      "breakpoints": true
+    },
+    {
+      "idx": 174,
+      "version": "7",
+      "when": 1784706398537,
+      "tag": "0174_add_activity_logs_tenant_timeframe_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 175,
+      "version": "7",
+      "when": 1785140637082,
+      "tag": "0175_add_calendar_provider_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 176,
+      "version": "7",
+      "when": 1785140655153,
+      "tag": "0176_enable_calendar_provider_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 177,
+      "version": "7",
+      "when": 1785267507015,
+      "tag": "0177_delete_student_chapter_progress_with_chapter",
+      "breakpoints": true
+    },
+    {
+      "idx": 178,
+      "version": "7",
+      "when": 1785309941472,
+      "tag": "0178_remove_category_archiving",
+      "breakpoints": true
+    },
+    {
+      "idx": 179,
+      "version": "7",
+      "when": 1785344676126,
+      "tag": "0179_add_course_overview_fields_and_duration_estimates",
+      "breakpoints": true
+    },
+    {
+      "idx": 180,
+      "version": "7",
+      "when": 1785344688595,
+      "tag": "0180_backfill_course_duration_estimates",
+      "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1786368652108,
+      "tag": "0181_normalize_legacy_bunny_video_content_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 182,
+      "version": "7",
+      "when": 1786457442266,
+      "tag": "0182_student_dashboard_practice",
+      "breakpoints": true
+    },
+    {
+      "idx": 183,
+      "version": "7",
+      "when": 1786457450866,
+      "tag": "0183_backfill_user_settings_dashboard",
+      "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "7",
+      "when": 1786457452466,
+      "tag": "0184_enable_practice_sessions_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 185,
+      "version": "7",
+      "when": 1786699463386,
+      "tag": "0185_add_resource_visibility_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "7",
+      "when": 1786954617885,
+      "tag": "0186_add_todo_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1786954904690,
+      "tag": "0187_enable_todo_tasks_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1787048641457,
+      "tag": "0188_add_ai_mentor_configuration_and_practice_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 189,
+      "version": "7",
+      "when": 1787048686633,
+      "tag": "0189_backfill_ai_mentor_configurations_and_enable_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1787048771824,
+      "tag": "0190_drop_legacy_ai_mentor_configuration_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1787219195066,
+      "tag": "0191_add_duration_estimates_to_lessons_and_chapters",
+      "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1787219204519,
+      "tag": "0192_backfill_duration_estimates_hierarchy",
+      "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "7",
+      "when": 1787219830731,
+      "tag": "0193_rename_bunny_stream_signing_secret",
+      "breakpoints": true
+    },
+    {
+      "idx": 194,
+      "version": "7",
+      "when": 1787298970074,
+      "tag": "0194_normalize_ai_mentor_custom_tts_references",
+      "breakpoints": true
+    },
+    {
+      "idx": 195,
+      "version": "7",
+      "when": 1787814061144,
+      "tag": "0195_add_course_author_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 196,
+      "version": "7",
+      "when": 1787814066671,
+      "tag": "0196_backfill_course_author_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 197,
+      "version": "7",
+      "when": 1788423815067,
+      "tag": "0197_add_group_manager_groups_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 198,
+      "version": "7",
+      "when": 1788423822416,
+      "tag": "0198_enable_group_manager_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 199,
+      "version": "7",
+      "when": 1789067812778,
+      "tag": "0199_preserve_practice_conversation_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 200,
+      "version": "7",
+      "when": 1789631517227,
+      "tag": "0200_normalize_course_author_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 201,
+      "version": "7",
+      "when": 1790012986542,
+      "tag": "0201_add_assessment_quiz_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1790013000179,
+      "tag": "0202_enable_assessment_quiz_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 203,
+      "version": "7",
+      "when": 1790013002603,
+      "tag": "0203_backfill_assessment_quiz_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1790013484825,
+      "tag": "0204_drop_legacy_quiz_dependent_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 205,
+      "version": "7",
+      "when": 1790247098294,
+      "tag": "0205_add_email_templates_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1790247103382,
+      "tag": "0206_enable_email_templates_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 207,
+      "version": "7",
+      "when": 1790595478054,
+      "tag": "0207_native_archive_original_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 208,
+      "version": "7",
+      "when": 1790604530880,
+      "tag": "0208_fix_ai_judge_judgement_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 209,
+      "version": "7",
+      "when": 1790855868667,
+      "tag": "0209_add_archived_field_to_courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 210,
+      "version": "7",
+      "when": 1790867119041,
+      "tag": "0210_course_authoring_context_and_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 211,
+      "version": "7",
+      "when": 1790867136970,
+      "tag": "0211_course_authoring_tenant_isolation",
+      "breakpoints": true
+    },
+    {
+      "idx": 212,
+      "version": "7",
+      "when": 1791830012768,
+      "tag": "0212_notification_automations",
+      "breakpoints": true
+    },
+    {
+      "idx": 213,
+      "version": "7",
+      "when": 1791830021994,
+      "tag": "0213_notification_automations_tenant_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 214,
+      "version": "7",
+      "when": 1791891021815,
+      "tag": "0214_add_reports_module",
+      "breakpoints": true
+    },
+    {
+      "idx": 215,
+      "version": "7",
+      "when": 1791891043395,
+      "tag": "0215_enable_reports_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 216,
+      "version": "7",
+      "when": 1791901876358,
+      "tag": "0216_add_search_chunks",
+      "breakpoints": true
+    },
+    {
+      "idx": 217,
+      "version": "7",
+      "when": 1791901881945,
+      "tag": "0217_enable_search_chunks_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 218,
+      "version": "7",
+      "when": 1791901884369,
+      "tag": "0218_require_pgvector_iterative_scan",
+      "breakpoints": true
+    },
+    {
+      "idx": 219,
+      "version": "7",
+      "when": 1791901898718,
+      "tag": "0219_add_search_chunks_hnsw_cosine_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 220,
+      "version": "7",
+      "when": 1792055706227,
+      "tag": "0220_course_transfer_reliability",
+      "breakpoints": true
+    },
+    {
+      "idx": 221,
+      "version": "7",
+      "when": 1792412798636,
+      "tag": "0221_add_content_marketplace_lineages_and_native_archive_entity_map",
+      "breakpoints": true
+    },
+    {
+      "idx": 222,
+      "version": "7",
+      "when": 1792412800728,
+      "tag": "0222_enable_content_marketplace_lineages_and_native_archive_entity_map_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 223,
+      "version": "7",
+      "when": 1792662388266,
+      "tag": "0223_normalize_course_authoring_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 224,
+      "version": "7",
+      "when": 1793005794509,
+      "tag": "0224_course_repetition_states",
+      "breakpoints": true
+    },
+    {
+      "idx": 225,
+      "version": "7",
+      "when": 1793005806808,
+      "tag": "0225_course_repetition_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1793091700114,
+      "tag": "0226_core_assistant",
+      "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1793091706496,
+      "tag": "0227_enable_assistant_tenant_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1793278990402,
+      "tag": "0228_external_conversation_transcripts",
+      "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1793879230342,
+      "tag": "0229_certificate_share_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 230,
+      "version": "7",
+      "when": 1793968920474,
+      "tag": "0230_create_gamification_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 231,
+      "version": "7",
+      "when": 1793968932438,
+      "tag": "0231_enable_gamification_tenant_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 232,
+      "version": "7",
+      "when": 1793968935241,
+      "tag": "0232_add_gamification_check_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1793969458600,
+      "tag": "0233_add_achievement_badges_and_time_windows",
+      "breakpoints": true
+    },
+    {
+      "idx": 234,
+      "version": "7",
+      "when": 1793969468346,
+      "tag": "0234_add_achievement_admin_check_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1794210860460,
+      "tag": "0235_add_quiz_time_limit_and_timed_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1794215273004,
+      "tag": "0236_add_quiz_attempt_check_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1794304666305,
+      "tag": "0237_normalize_shared_course_learning_outcomes",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1794324839166,
+      "tag": "0238_keep_open_questions_participation_graded",
+      "breakpoints": true
+    },
+    {
+      "idx": 239,
+      "version": "7",
+      "when": 1794472734000,
+      "tag": "0239_track_outbox_handler_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 240,
+      "version": "7",
+      "when": 1794472740580,
+      "tag": "0240_migrate_outbox_payloads_to_unified_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 241,
+      "version": "7",
+      "when": 1794486353347,
+      "tag": "0241_add_matching_questions",
+      "breakpoints": true
+    },
+    {
+      "idx": 242,
+      "version": "7",
+      "when": 1794486371659,
+      "tag": "0242_enable_matching_questions_tenant_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1794506153338,
+      "tag": "0243_add_grading_method_to_answer_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1794582388864,
+      "tag": "0244_add_forum_scope_to_course_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1794582392630,
+      "tag": "0245_add_course_chat_scope_check_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1794842474417,
+      "tag": "0246_add_lesson_audio_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1794842477276,
+      "tag": "0247_enable_lesson_audio_progress_tenant_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 248,
+      "version": "7",
+      "when": 1794847265920,
+      "tag": "0248_add_assessment_feedback_ranges",
+      "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1794847269217,
+      "tag": "0249_enable_assessment_feedback_ranges_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 250,
+      "version": "7",
+      "when": 1794924508378,
+      "tag": "0250_add_integration_api_key_name_and_tenant_access_ends_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 251,
+      "version": "7",
+      "when": 1794924515634,
+      "tag": "0251_backfill_integration_api_key_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1794924528389,
+      "tag": "0252_require_integration_api_key_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1795009857876,
+      "tag": "0253_add_announcement_link_path",
+      "breakpoints": true
+    },
+    {
+      "idx": 254,
+      "version": "7",
+      "when": 1795019247518,
+      "tag": "0254_add_discussion_reply_digests",
+      "breakpoints": true
+    },
+    {
+      "idx": 255,
+      "version": "7",
+      "when": 1795019251324,
+      "tag": "0255_enable_discussion_reply_digests_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 256,
+      "version": "7",
+      "when": 1795021819625,
+      "tag": "0256_add_discussion_thread_followers",
+      "breakpoints": true
+    },
+    {
+      "idx": 257,
+      "version": "7",
+      "when": 1795021825812,
+      "tag": "0257_backfill_discussion_thread_followers",
+      "breakpoints": true
+    },
+    {
+      "idx": 258,
+      "version": "7",
+      "when": 1795021830114,
+      "tag": "0258_enable_discussion_thread_followers_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 259,
+      "version": "7",
+      "when": 1795097975680,
+      "tag": "0259_add_tenant_user_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 260,
+      "version": "7",
+      "when": 1795776599954,
+      "tag": "0260_course_authoring_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 261,
+      "version": "7",
+      "when": 1795776635592,
+      "tag": "0261_course_authoring_draft_tenant_isolation",
+      "breakpoints": true
+    },
+    {
+      "idx": 262,
+      "version": "7",
+      "when": 1795787117541,
+      "tag": "0262_add_marketplace_update_notices_and_authorless_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 263,
+      "version": "7",
+      "when": 1795787120023,
+      "tag": "0263_clear_author_of_user_capacity_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 264,
+      "version": "7",
+      "when": 1795790862028,
+      "tag": "0264_add_calendar_subscription_resource_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 265,
+      "version": "7",
+      "when": 1795794338302,
+      "tag": "0265_add_directory_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 266,
+      "version": "7",
+      "when": 1795794348173,
+      "tag": "0266_enable_directory_sync_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 267,
+      "version": "7",
+      "when": 1796038213821,
+      "tag": "0267_add_assessment_order_modes",
+      "breakpoints": true
+    },
+    {
+      "idx": 268,
+      "version": "7",
+      "when": 1796042023532,
+      "tag": "0268_add_quiz_answer_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 269,
+      "version": "7",
+      "when": 1796119372061,
+      "tag": "0269_add_tenant_access_ended_page_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 270,
+      "version": "7",
+      "when": 1796224710881,
+      "tag": "0270_live_creators_and_person_references",
+      "breakpoints": true
+    },
+    {
+      "idx": 271,
+      "version": "7",
+      "when": 1796224713745,
+      "tag": "0271_live_creator_tenant_isolation",
+      "breakpoints": true
+    },
+    {
+      "idx": 272,
+      "version": "7",
+      "when": 1796236374319,
+      "tag": "0272_repair_creator_session_projected_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 273,
+      "version": "7",
+      "when": 1796285224812,
+      "tag": "0273_add_mcp_tool_usage_days",
+      "breakpoints": true
+    },
+    {
+      "idx": 274,
+      "version": "7",
+      "when": 1796285227320,
+      "tag": "0274_enable_mcp_tool_usage_days_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 275,
+      "version": "7",
+      "when": 1796651085933,
+      "tag": "0275_assistant_capability_snapshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 276,
+      "version": "7",
+      "when": 1796735607960,
+      "tag": "0276_course_translation_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 277,
+      "version": "7",
+      "when": 1796735611831,
+      "tag": "0277_enable_course_translation_runs_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 278,
+      "version": "7",
+      "when": 1796989532611,
+      "tag": "0278_add_calendar_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 279,
+      "version": "7",
+      "when": 1796989538233,
+      "tag": "0279_enable_calendar_subscriptions_rls",
+      "breakpoints": true
+    }
+  ]
+}

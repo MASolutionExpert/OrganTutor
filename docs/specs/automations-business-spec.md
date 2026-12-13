@@ -1,0 +1,84 @@
+# Automations Business Spec
+
+## Business Overview
+
+Automations let organization administrators configure event-driven emails for learners and staff. They reduce repetitive notification work while keeping account-access messages and learning updates tied to the right recipient and published email content.
+
+The Automations workspace brings workflows, reusable workflow templates, email templates, and delivery logs together. Administrators can review a workflow before enabling it and use logs to see what happened after an event.
+
+## Who Uses It
+
+- HR and L&D administrators with automation-management access create and enable notification workflows for their organization.
+- Administrators with email-template access prepare localized email content used by workflows.
+- Administrators with log access review delivery outcomes when a notification needs investigation.
+- Learners and staff receive the resulting course, account-access, and other event emails.
+
+## Feature Functions
+
+- Create and manage event-driven email workflows.
+- Welcome newly assigned group members with a personalized email, optionally tailored per group with a group condition.
+- Start from a workflow template or edit a workflow's steps and recipients.
+- Use published built-in or custom email templates for delivery.
+- Enable, disable, and archive workflows as needs change.
+- Review runs and delivery outcomes in the workspace logs.
+- Audit who created, saved a draft, published/applied, activated, deactivated, duplicated, archived, deleted, or simulated a workflow in Activity Logs.
+- Protect account-access links when the requested email address changes or a request becomes too old.
+- Keep an enabled workflow's published template from being restored into a draft.
+
+## End-User Value
+
+Administrators can maintain timely, relevant communication without sending each message manually. Recipients get messages that reflect current account ownership and approved template content.
+
+## How It Works
+
+An administrator opens the Automations workspace, chooses an event, configures the email steps and recipients, then enables the workflow. OrganTutor reacts to matching events, prepares recipient-specific content, and records the outcome for review.
+
+Course completion has one shared condition: “Learner completed a course” (“Uczestnik ukończył kurs”). Each email action chooses the completing learner or administrators who opted into completion notifications in that organization. The default learner and administrator workflows use this same condition while retaining their separate templates, activation settings, and audiences. Existing saved administrator workflows keep their configured templates, mappings, and explicitly selected recipients; opening and saving them uses the shared condition rather than introducing a second administrator-only condition.
+
+To welcome new group members, choose “User assigned to a group”. The trigger fires for every group. To tailor the email to a specific group, add a condition, choose “Group”, and pick the group: the Yes path runs when the user was added to that group, and the No path runs for any other group. The condition matches the group itself, so it keeps working after the group is renamed and for recipients in every language. Add email steps using published templates on the paths you need. Keep the email recipient set to the event recipient: this is the newly assigned user, not the administrator or everyone in the group. Map first name, last name, email, group name, and group ID into the template as needed. Enable the workflow when ready; adding this trigger does not enable any automatic email by default.
+
+Individual assignments, account creation with groups, bulk edits, imports, integration API requests, and MCP-assisted assignments use the same new-membership behavior. Saving unchanged memberships, removing a membership, or changing group details does not send a welcome. Removing and later re-adding a user is a new assignment and can send another welcome. Existing members are not backfilled when the workflow is enabled. Group names use the assigned user’s language with the group’s base-language fallback.
+
+Activity Logs capture changes saved by administrators, including workflow configuration and localized name or description edits. Explicitly saving a draft and publishing/applying it are separate actions. Apply persists current editor changes and publishes them together, recording only the apply event; it does not add a draft-save event. Initial activation can also apply the first draft. Creation from a workflow template identifies that template, and duplication identifies the source workflow. Repeating activation, deactivation, or archiving without a state change creates no additional log.
+
+Simulation entries identify a saved workflow when available and summarize success or validation issues, evaluated steps, and preview counts. Unsaved workflows can also be simulated. Sample values and rendered email content are excluded from simulation logs. Automatic runs and email delivery outcomes remain in the workspace run history.
+
+Account-access emails use short-lived links. If a user's email changes before a queued message is prepared, OrganTutor skips the old-address delivery; an already issued automation magic link also stops working after the change. A request that has aged past its lifetime does not gain a new lifetime merely because delivery was delayed.
+
+Custom templates must remain published while an enabled workflow depends on them. Only archived templates can be restored into drafts, and a dependent enabled workflow blocks that restoration.
+
+## Key Technical Context
+
+- The workspace is at `/admin/automations`; its tabs are gated separately by `AUTOMATION_MANAGE`, `EMAIL_TEMPLATE_MANAGE`, and `AUTOMATION_LOG_READ`.
+- Group membership and its notification snapshot are saved in the same database transaction through the durable outbox. Only rows actually inserted can produce occurrences, including concurrent assignments; failures roll back both records. Groups selected in conditions are validated against the current tenant before applying; simulation previews the Yes path of the selected group.
+- The API separates workflow management, account-action token preparation, email delivery, and run history. Tenant-scoped database access and the email queue carry the work after an event.
+- Learning and account events (course assignment, first login, inactivity, completions, new users, announcements, chat mentions, certificate and due-date reminders) are turned into notifications by outbox handlers after the triggering change commits, so a failure while preparing recipients is retried instead of failing the action that caused it. Recipients are read when the handler runs; each notification is identified by its source event, so a retried handler never creates the same automation run twice.
+- Historical `admin_finished_course` workflow and delivery identifiers remain compatibility inputs, not an additional selectable condition. Saved draft/applied workflows are normalized on read; old queued occurrences and field aliases remain processable. Built-in scenario keys stay stable so setup does not create duplicate defaults or overwrite administrator changes.
+- When a built-in email template gains a tag, setup at startup adds the default mapping for it to the stored email steps of that built-in automation, draft and applied, as long as the step still uses the built-in template and the automation still has its original trigger. Mappings an administrator set are kept. The discussion emails got their unsubscribe links this way.
+- Magic-link requests retain the requested recipient on the account-action intent; delivery and redemption compare it with the current account email.
+- Email-template lifecycle mutations use a shared lock and dependency check to protect enabled workflows.
+- Management actions require `AUTOMATION_MANAGE`; viewing the cross-resource activity timeline separately requires `ACTIVITY_LOG_READ`. Automation mutations publish audit events through the existing outbox in their database transaction, and activity handlers preserve event-time names and actual changed values.
+
+## Test Evidence
+
+Focused API service regressions cover old and changed email addresses, request-age expiry, and template restoration restrictions. A backend E2E regression covers rejecting an issued magic link after the account email changes; it has not been run against the shared development database.
+
+Existing web E2E coverage exercises magic-link receipt and sign-in and email-template lifecycle. No dedicated automation workflow browser E2E spec was found in this pass.
+
+Focused automation service and activity-handler tests cover every management action, precise draft differences, source context, repeated lifecycle requests, failed writes, event materialization, and simulation summaries without sample data. These unit tests verify transaction-handle propagation and error propagation; they do not prove rollback against a live database. No new authenticated browser check was run for those management actions.
+
+Group-assignment coverage includes the public event catalog and variables, group-condition Yes/No matching and required group selection, tenant-scoped group readiness, and synthetic simulation of the selected group. A run-creation regression confirms that a delivery is queued only when the group condition matches the assigned group, with identity and group fields preserved. A real template-rendering regression resolves the public variables into personalized subject, HTML, and plain text, including HTML escaping. No authenticated browser or SMTP end-to-end proof is claimed.
+
+Course-completion regressions exercise one selectable condition, action-level audience selection, legacy workflow normalization, queued legacy occurrences, and both certificate branches of the seeded learner workflow. Isolated PostgreSQL/Redis E2E tests verify persisted default reconciliation without duplicate rows and actual template delivery through the test email adapter: the completing learner receives their email, only opted-in administrators in the same tenant receive the administrator email, and another tenant's opted-in administrator receives neither. No production writes or real SMTP delivery are involved.
+
+## AI-assisted authoring
+
+Administrators can choose **Create with AI** beside the manual create action on the automation list, or open **Edit with AI** in an existing workflow. They describe the workflow in the same conversation drawer used for course creation. During generation the drawer minimizes, leaving a compact composer and a cursor on the active element. **Take control** stops further AI writes to the draft and preserves completed changes. The trigger, conditions and actions appear progressively on the workflow canvas. Email content can be revised in the template editor. The administrator reviews a simulation, any shared-template impact and the changes to the draft before applying. New workflows start disabled. Editing a shared email template requires email-template management permission and explicit approval.
+
+## Returning to creator work
+
+Authors can search their private creator conversations from the drawer header and resume an unfinished draft. Opening a conversation restores its messages and editor. Once the draft contains changes, the creator offers a review before approval. Applied sessions open as read-only conversations. Access follows the current tenant, author and management permissions.
+
+A new AI reply opens the minimized conversation so the author can read it. Any follow-up already typed is preserved. If the creator asks a question, minimizing the drawer leaves a reminder until the author replies.
+
+Available conditions depend on the trigger. For example, an author can filter a group assignment by the assigned group. Course completion does not expose a group-membership condition. The creator asks how to proceed before broadening that audience.

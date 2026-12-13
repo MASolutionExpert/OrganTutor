@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: 0
+  JWT_SECRET: "test_secret"
+  JWT_REFRESH_SECRET: "test_refresh"
+  JWT_EXPIRATION_TIME: "24h"
+  CORS_ORIGIN: ""
+  EMAIL_ADAPTER: "mailhog"
+  DATABASE_URL: "postgresql://postgres:guidebook@localhost:5432/guidebook"
+  DATABASE_TEST_URL: "postgresql://postgres:guidebook@localhost:5432/guidebook_test"
+  REDIS_URL: "redis://localhost:6379/0"
+  REDIS_TEST_URL: "redis://localhost:6379/1"
+  SMTP_HOST: ""
+  SMTP_PORT: "1025"
+  SMTP_USER: ""
+  SMTP_PASSWORD: ""
+  SMTP_EMAIL_FROM: "noreply@organ-tutor.local"
+  STRIPE_SECRET_KEY: "test_secret"
+  STRIPE_PUBLISHABLE_KEY: "test_secret"
+  STRIPE_WEBHOOK_SECRET: "test_secret"
+  GOOGLE_OAUTH_ENABLED: "false"
+  MICROSOFT_OAUTH_ENABLED: "false"
+  SLACK_OAUTH_ENABLED: "false"
+  MASTER_KEY: "+iFu6dFP3uc8WFAB22Ebhh9GJjnmrv/bLxOv3L/n3zw="
+  AWS_REGION: "us-east-1"
+  AWS_ACCESS_KEY_ID: "rustfsadmin"
+  AWS_SECRET_ACCESS_KEY: "rustfsadmin"
+  AWS_BUCKET_NAME: "test-bucket"
+  AWS_ENDPOINT_URL: "http://localhost:9100"
+
+jobs:
+  format:
+    name: Prettier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check the formatting
+        run: pnpm exec prettier --check .
+
+  api:
+    name: API checks
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: guidebook
+          POSTGRES_DB: guidebook
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the shared packages
+        run: pnpm packages:build
+      - name: Check the types and the lint
+        run: pnpm lint-tsc-api
+      - name: Build the API
+        run: pnpm --filter=api build
+      - name: Run the unit tests
+        run: pnpm --filter=api test:ci --runInBand
+
+  web:
+    name: Web checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the shared packages
+        run: pnpm packages:build
+      - name: Check the types and the lint
+        run: pnpm lint-tsc-web
+      - name: Build the web app
+        run: pnpm --filter=web build
+      - name: Run the unit tests
+        run: pnpm test:web

@@ -1,0 +1,8 @@
+node_modules
+
+/.cache
+/build
+.env
+/test-results
+/a11y-report
+**/e2e/.auth

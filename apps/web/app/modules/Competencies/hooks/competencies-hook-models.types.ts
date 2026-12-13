@@ -1,0 +1,23 @@
+import type { useCompetenciesCatalog } from "./useCompetenciesCatalog";
+import type { useCompetenciesDocuments } from "./useCompetenciesDocuments";
+import type { useCompetenciesOverview } from "./useCompetenciesOverview";
+import type { useCompetenciesReview } from "./useCompetenciesReview";
+import type { useCompetenciesTrackEditor } from "./useCompetenciesTrackEditor";
+import type { useCompetenciesTracks } from "./useCompetenciesTracks";
+import type { useCompetenciesWorkspace } from "./useCompetenciesWorkspace";
+import type { useCompetencyConditionOverride } from "./useCompetencyConditionOverride";
+import type { useCompetencyEditor } from "./useCompetencyEditor";
+import type { useCompetencyEvidenceForm } from "./useCompetencyEvidenceForm";
+import type { useCompetencySubject } from "./useCompetencySubject";
+
+export type CompetenciesCatalogModel = ReturnType<typeof useCompetenciesCatalog>;
+export type CompetenciesDocumentsModel = ReturnType<typeof useCompetenciesDocuments>;
+export type CompetenciesOverviewModel = ReturnType<typeof useCompetenciesOverview>;
+export type CompetenciesTrackEditorModel = ReturnType<typeof useCompetenciesTrackEditor>;
+export type CompetenciesTracksModel = ReturnType<typeof useCompetenciesTracks>;
+export type CompetenciesReviewModel = ReturnType<typeof useCompetenciesReview>;
+export type CompetenciesWorkspaceModel = ReturnType<typeof useCompetenciesWorkspace>;
+export type CompetencyConditionOverrideModel = ReturnType<typeof useCompetencyConditionOverride>;
+export type CompetencyEditorModel = ReturnType<typeof useCompetencyEditor>;
+export type CompetencyEvidenceFormModel = ReturnType<typeof useCompetencyEvidenceForm>;
+export type CompetencySubjectModel = ReturnType<typeof useCompetencySubject>;

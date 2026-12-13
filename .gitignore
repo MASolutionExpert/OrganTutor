@@ -1,0 +1,66 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files
+/AGENTS.local.md
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+coverage
+**/playwright-report/*
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+
+tsconfig.tsbuildinfo
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+.eslintcache
+
+# WebStorm local settings
+.idea
+
+# Code
+.vscode
+.cursor
+.gitnexus
+
+.pnpm-store
+
+/packages/prompts/src/generated-prompts.ts
+/.local-packages/
+
+# Release film (.agents/skills/release-film): its local runs, tools and development files
+/.local/
+__pycache__/
+
+# Private local AI experiment captures
+experiment-runs/
+
+# Generated evaluation run reports (datasets/configuration remain versioned)
+/docs/langfuse/validation-*.json
+/docs/langfuse/baseline-*.json

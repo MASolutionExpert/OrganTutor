@@ -1,0 +1,64 @@
+name: Self-onboarding Pull Request Check
+on:
+  pull_request:
+    paths:
+      - .github/workflows/self-onboarding.yml
+      - .github/workflows/pr-flow-video.yml
+      - .agents/skills/release-film/ci/pr_video_publish.py
+      - .agents/skills/release-film/tests/test_pr_video*.py
+      - packages/shared/src/constants/self-onboarding-areas.json
+      - docs/specs/**
+      - apps/web/app/routes.ts
+      - apps/web/app/config/routeAccessConfig.ts
+      - .github/workflows/self-onboarding-on-version.yml
+      - .github/workflows/pr-self-onboarding-ci.yml
+      - .agents/skills/release-film/assets/**
+      - .agents/skills/release-film/scripts/**
+      - .agents/skills/release-film/projects/organ-tutor-self-onboarding.json
+      - .agents/skills/release-film/tests/test_self_onboarding*.py
+      - .agents/skills/release-film/tests/test_elevenlabs*.py
+      - scripts/self-onboarding-publish/**
+      - apps/web/e2e/flows/learning-paths/expect-learning-path-access.flow.ts
+      - apps/web/e2e/recording-checks/**
+      - apps/web/e2e/utils/self-onboarding-context.ts
+      - apps/web/e2e/fixtures/self-onboarding.fixture.ts
+      - apps/api/src/seed/self-onboarding-data-seed*
+      - packages/shared/src/constants/self-onboarding-demo.ts
+      - .agents/skills/release-film/tests/test_tutorial_focus.py
+      - .agents/skills/release-film/tests/test_tutorial_media.py
+      - .agents/skills/release-film/tests/run_checks.py
+      - .agents/skills/release-film/tests/test_check_selection.py
+      - .github/workflows/media-integration-tests.yml
+      - apps/web/playwright.self-onboarding-checks.config.ts
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Self-onboarding flows and SDK publication tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.22.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check 'PyYAML==6.0.2' 'websockets==15.0.1'
+      - name: Test Self-onboarding flow planning
+        run: python -B .agents/skills/release-film/tests/run_checks.py onboarding
+      - name: Install the existing pinned publishing dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Build the shared recording contracts
+        run: corepack pnpm --filter @repo/shared build
+      - name: Test localized demo seeds
+        run: corepack pnpm --filter api test -- --runInBand src/seed/users-seed.spec.ts src/seed/self-onboarding-data-seed.spec.ts
+      - name: Test the Self-onboarding publisher
+        run: node --test scripts/self-onboarding-publish/publisher.test.mjs

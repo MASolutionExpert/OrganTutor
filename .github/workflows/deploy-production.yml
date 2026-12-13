@@ -1,0 +1,53 @@
+name: Deploy to production
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "The release tag, for example v1.0.0. It uses the latest release by default."
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Install the release on the server
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check the server settings
+        id: server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${DEPLOY_HOST}" || -z "${DEPLOY_USER}" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "The server secrets are not set. The deployment is skipped."
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "path=${DEPLOY_PATH:-/opt/organ-tutor}" >> "$GITHUB_OUTPUT"
+
+      - name: Install the release
+        if: steps.server.outputs.ready == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release }}
+        run: |
+          set -euo pipefail
+          install -m 700 /dev/null /tmp/deploy_key
+          printf '%s\n' "${DEPLOY_SSH_KEY}" > /tmp/deploy_key
+          chmod 600 /tmp/deploy_key
+          ssh -i /tmp/deploy_key -o StrictHostKeyChecking=accept-new "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "cd '${DEPLOY_PATH:-/opt/organ-tutor}' && git pull --ff-only && sudo ./deploy.sh update --release '${RELEASE_TAG}'"
+          rm -f /tmp/deploy_key

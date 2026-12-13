@@ -1,0 +1,3 @@
+import { ALLOWED_IMAGE_FILE_EXTENSIONS } from "./fileTypes";
+
+export const ALLOWED_EXTENSIONS = ALLOWED_IMAGE_FILE_EXTENSIONS.join(",");
