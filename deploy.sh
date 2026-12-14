@@ -68,14 +68,14 @@ parse_args() {
   fi
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      --domain) DOMAIN="${2:-}"; shift 2 ;;
-      --email) ACME_EMAIL="${2:-}"; shift 2 ;;
-      --release) RELEASE="${2:-}"; shift 2 ;;
-      --channel) RELEASE_CHANNEL="${2:-latest}"; shift 2 ;;
-      --repo) GITHUB_REPO_SLUG="${2:-}"; shift 2 ;;
+      --domain) take_option_value "$1" "${2:-}" "${3:-}"; DOMAIN="$OPTION_VALUE"; shift 2 ;;
+      --email) take_option_value "$1" "${2:-}" "${3:-}"; ACME_EMAIL="$OPTION_VALUE"; shift 2 ;;
+      --release) take_option_value "$1" "${2:-}" "${3:-}"; RELEASE="$OPTION_VALUE"; shift 2 ;;
+      --channel) take_option_value "$1" "${2:-}" "${3:-}"; RELEASE_CHANNEL="$OPTION_VALUE"; shift 2 ;;
+      --repo) take_option_value "$1" "${2:-}" "${3:-}"; GITHUB_REPO_SLUG="$OPTION_VALUE"; shift 2 ;;
       --build-local) USE_LOCAL_BUILD=1; shift ;;
-      --admin-email) ADMIN_EMAIL="${2:-}"; shift 2 ;;
-      --admin-password) ADMIN_PASSWORD="${2:-}"; shift 2 ;;
+      --admin-email) take_option_value "$1" "${2:-}" "${3:-}"; ADMIN_EMAIL="$OPTION_VALUE"; shift 2 ;;
+      --admin-password) take_option_value "$1" "${2:-}" "${3:-}"; ADMIN_PASSWORD="$OPTION_VALUE"; shift 2 ;;
       --skip-backup) SKIP_BACKUP=1; shift ;;
       --skip-dns-check) SKIP_DNS_CHECK=1; shift ;;
       --no-follow) FOLLOW_LOGS=0; shift ;;
@@ -85,6 +85,58 @@ parse_args() {
       *) log_error "Unknown option: $1"; usage; exit 1 ;;
     esac
   done
+  validate_options
+}
+
+take_option_value() {
+  local name="$1"
+  local value="$2"
+  local next="${3:-}"
+  if [[ -z "$value" || "$value" == --* ]]; then
+    log_error "The option ${name} needs a value."
+    write_failure_record 1 "${name}" 0
+    exit 1
+  fi
+  OPTION_VALUE="$value"
+}
+
+validate_options() {
+  local status=0
+  case "$COMMAND" in
+    install|update|status|logs|backup|rollback|restart|doctor|help) ;;
+    *)
+      log_error "Unknown command: ${COMMAND}"
+      usage
+      exit 1
+      ;;
+  esac
+  if [[ "$RELEASE_CHANNEL" != "latest" && "$RELEASE_CHANNEL" != "prerelease" ]]; then
+    log_error "The release channel must be latest or prerelease."
+    status=1
+  fi
+  if [[ -n "$RELEASE" && ! "$RELEASE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][A-Za-z0-9.]+)?$ ]]; then
+    log_error "The release tag must look like v1.0.0."
+    status=1
+  fi
+  if [[ -n "$GITHUB_REPO_SLUG" && ! "$GITHUB_REPO_SLUG" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+    log_error "The repository must look like owner/name."
+    status=1
+  fi
+  if [[ -n "$DOMAIN" && ! "$DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]]; then
+    log_error "The domain is not a valid host name."
+    status=1
+  fi
+  if [[ -n "$ACME_EMAIL" && ! "$ACME_EMAIL" == *@*.* ]]; then
+    log_error "The email address is not valid."
+    status=1
+  fi
+  if [[ -n "$ADMIN_EMAIL" && ! "$ADMIN_EMAIL" == *@*.* ]]; then
+    log_error "The admin email address is not valid."
+    status=1
+  fi
+  if [[ "$status" -ne 0 ]]; then
+    exit 1
+  fi
 }
 
 main() {
@@ -138,6 +190,8 @@ cmd_update() {
   fi
   run_step "environment" step_write_environment
   run_step "fetch-images" step_fetch_images
+  run_step "start-infrastructure" step_start_infrastructure
+  run_step "wait-infrastructure" step_wait_infrastructure
   run_step "database-migrate" step_migrate
   run_step "start-application" step_start_application
   if ! run_step "health-check" step_health_check; then
