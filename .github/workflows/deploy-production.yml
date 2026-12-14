@@ -62,7 +62,20 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
           echo "path=${DEPLOY_PATH:-/opt/organ-tutor}" >> "$GITHUB_OUTPUT"
 
-      - name: Install the release
+      - name: Download the release
+        if: steps.server.outputs.ready == 'true'
+        env:
+          RELEASE_TAG: ${{ steps.channel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 5 -o release.tar.gz \
+            "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${RELEASE_TAG}.tar.gz"
+          mkdir -p release
+          tar -xzf release.tar.gz --strip-components=1 -C release
+          test -f release/deploy.sh
+          test -f release/docker-compose.prod.yml
+
+      - name: Install the release on the server
         if: steps.server.outputs.ready == 'true'
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
@@ -75,6 +88,13 @@ jobs:
           install -m 700 /dev/null /tmp/deploy_key
           printf '%s\n' "${DEPLOY_SSH_KEY}" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
+          deploy_path="${DEPLOY_PATH:-/opt/organ-tutor}"
+          staging_path="/tmp/organ-tutor-release-${RELEASE_TAG}"
+          printf -v quoted_path '%q' "$deploy_path"
+          printf -v quoted_staging '%q' "$staging_path"
+          printf -v quoted_tag '%q' "$RELEASE_TAG"
+          scp -i /tmp/deploy_key -o StrictHostKeyChecking=accept-new \
+            release.tar.gz "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/organ-tutor-release.tar.gz"
           ssh -i /tmp/deploy_key -o StrictHostKeyChecking=accept-new "${DEPLOY_USER}@${DEPLOY_HOST}" \
-            "cd '${DEPLOY_PATH:-/opt/organ-tutor}' && git pull --ff-only && sudo ./deploy.sh update --release '${RELEASE_TAG}'"
+            "rm -rf ${quoted_staging} && mkdir -p ${quoted_staging} && tar -xzf /tmp/organ-tutor-release.tar.gz --strip-components=1 -C ${quoted_staging} && rm -f /tmp/organ-tutor-release.tar.gz && sudo ${quoted_staging}/deploy.sh update --release ${quoted_tag}"
           rm -f /tmp/deploy_key
