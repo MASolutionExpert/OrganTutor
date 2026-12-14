@@ -42,6 +42,15 @@ if [[ -n "$prerelease_tags" ]]; then
   open_counter="${open_tag##*-prerelease.}"
 fi
 
+# A series is closed when its stable version is already published.
+if [[ -n "$open_base" && -n "$latest_stable" ]]; then
+  newest="$(printf '%s\n%s\n' "$open_base" "$latest_stable" | sort -V | tail -n 1)"
+  if [[ "$newest" != "$open_base" || "$open_base" == "$latest_stable" ]]; then
+    open_base=""
+    open_counter=0
+  fi
+fi
+
 if [[ -n "$base" ]]; then
   if ! [[ "$base" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     echo "The base version must look like v1.1.0" >&2

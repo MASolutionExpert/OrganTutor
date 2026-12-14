@@ -22,12 +22,25 @@ jobs:
       - name: Check the release channel
         id: channel
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRERELEASE: ${{ github.event.release.prerelease }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release }}
         run: |
           set -euo pipefail
+          tag="${RELEASE_TAG}"
+          if [[ -z "${tag}" ]]; then
+            tag="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name')"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           if [[ "${PRERELEASE}" == "true" ]]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "The release is a prerelease. The deployment is skipped."
+            exit 0
+          fi
+          prerelease="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq '.prerelease')"
+          if [[ "${prerelease}" == "true" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "The release ${tag} is a prerelease. The deployment is skipped."
             exit 0
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -56,7 +69,7 @@ jobs:
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release }}
+          RELEASE_TAG: ${{ steps.channel.outputs.tag }}
         run: |
           set -euo pipefail
           install -m 700 /dev/null /tmp/deploy_key

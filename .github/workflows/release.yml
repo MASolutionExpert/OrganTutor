@@ -119,3 +119,13 @@ jobs:
           fi
           gh release create "${VERSION}" "${flags[@]}"
           echo "The release ${VERSION} is published."
+
+      - name: Start the production deployment
+        if: steps.setup.outputs.channel == 'latest'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh workflow run deploy-production.yml --ref main -f "release=${VERSION}"
+          echo "The production deployment for ${VERSION} started."
