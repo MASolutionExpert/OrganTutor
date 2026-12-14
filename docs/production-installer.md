@@ -23,12 +23,12 @@ The update command backs up the database first, downloads the images of the newe
 
 ## Versions and releases
 
-Every release has a version tag. The stable releases are `v1.0.0`, `v1.0.1`, `v1.1.0`. The test releases are `v1.0.1-prerelease.1`, `v1.0.1-prerelease.2`. The patch number always goes up by one.
+Every release has a version tag. Stable releases follow semantic versioning (e.g., `v1.0.0`, `v1.0.1`, `v1.0.2`). Pre-releases are tagged with `-prerelease.N` suffix (e.g., `v1.0.1-prerelease.1`).
 
-| Channel      | Tag                   | Meaning                                 |
-| ------------ | --------------------- | --------------------------------------- |
-| `latest`     | `v1.0.0`              | The stable release. The server uses it. |
-| `prerelease` | `v1.0.1-prerelease.1` | The test release for the next patch.    |
+| Channel      | Tag pattern                    | Meaning                                 |
+| ------------ | ------------------------------ | --------------------------------------- |
+| `latest`     | `vX.Y.Z`                       | Stable release. Default for production. |
+| `prerelease` | `vX.Y.Z-prerelease.N`          | Test release for the next patch.        |
 
 The images live in the GitHub container registry:
 
@@ -41,8 +41,8 @@ The `Release` workflow in GitHub Actions builds the images and publishes the rel
 
 ## Requirements
 
-- A Linux server with Ubuntu or Debian. The script also supports CentOS.
-- Root rights.
+- A Linux server with Ubuntu or Debian. The script also supports CentOS/RHEL/Fedora.
+- Root rights (sudo).
 - A domain name with an `A` record that points to the server.
 - Ports 80 and 443 open in the firewall.
 - At least 2 CPU cores, 4 GB memory, and 20 GB free disk space.
@@ -50,7 +50,7 @@ The `Release` workflow in GitHub Actions builds the images and publishes the rel
 ## Install
 
 ```bash
-git clone <your-repository-url> organ-tutor
+git clone https://github.com/MASolutionExpert/OrganTutor.git organ-tutor
 cd organ-tutor
 sudo ./deploy.sh install --domain app.example.com --email admin@example.com --admin-email admin@example.com
 ```
@@ -92,7 +92,7 @@ Options:
 | ----------------------------- | ---------------------------------------------------------- |
 | `--domain <domain>`           | The domain name                                            |
 | `--email <email>`             | The email address for the TLS certificate                  |
-| `--release <tag>`             | The release tag to install, for example `v1.0.0`           |
+| `--release <tag>`             | The release tag to install, for example `v1.0.1`           |
 | `--channel <channel>`         | The release channel: `latest` (default) or `prerelease`    |
 | `--repo <owner/name>`         | The GitHub repository that holds the releases              |
 | `--build-local`               | Build the images on the server instead of downloading them |
@@ -129,9 +129,10 @@ When a step fails, the script writes the failed command, the line number, and th
 
 ## Update
 
+The update command downloads the release archive from GitHub, extracts it to a staging directory, and runs the installer from there. No `git pull` is required on the server.
+
 ```bash
 cd /opt/organ-tutor
-git pull
 sudo ./deploy.sh update
 ```
 
@@ -187,3 +188,18 @@ docker compose --project-name organ-tutor --env-file .env.production -f docker-c
 ```
 
 [docs/deployment.md](deployment.md) has the manual guide for a custom setup. It uses AWS ECR, an external S3 bucket, and a separate database. Use that guide when you need object storage or a database outside the server.
+
+## Automation with GitHub Actions
+
+The `Deploy to production` workflow (`.github/workflows/deploy-production.yml`) runs on every published release. It downloads the release archive, copies it to the server via SCP, and runs `deploy.sh update` from the staging directory.
+
+Required secrets in the GitHub repository settings:
+
+| Secret            | Description                                          |
+| ----------------- | ---------------------------------------------------- |
+| `DEPLOY_HOST`     | Server hostname or IP address                        |
+| `DEPLOY_USER`     | SSH user with sudo rights                            |
+| `DEPLOY_SSH_KEY`  | Private SSH key for the deploy user                  |
+| `DEPLOY_PATH`     | Deployment directory on the server (default: `/opt/organ-tutor`) |
+
+The workflow skips pre-release tags automatically. To deploy a specific tag, use the workflow dispatch input `release`.
