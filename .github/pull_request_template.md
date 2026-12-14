@@ -9,31 +9,16 @@
 -->
 
 ## Issue(s)
-[](https://github.com/Selleo/mentingo/issues/)
+https://github.com/MASolutionExpert/OrganTutor/issues/
 
-## Overview 
-<!--
-General description what it does
--->
+## Overview
+<!-- General description what it does -->
 
 ## Business Value
-<!--
-Why are we doing this from a business perspective? What value does this bring to the project from end-users perspective?
--->
+<!-- Why are we doing this from a business perspective? What value does this bring to the project from end-users perspective? -->
 
 ## Screenshots / Video
 
-<!-- ## Testing prerequisites
+### Notes
 
-## Testing scenarios
-
-- [ ] A
-- [ ] B
-- [ ] C 
-
-# Video showing the complete working flow of the feature / enhancement / bug-fix included in this code change.
--->
-
-### Notes 
-
-- [ ] Fired up e2e tests and got a positive result
+- [ ] Ran e2e tests and got a positive result

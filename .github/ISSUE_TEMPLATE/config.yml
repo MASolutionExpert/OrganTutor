@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or idea
-    url: https://github.com/Selleo/mentingo/discussions
+    url: https://github.com/MASolutionExpert/OrganTutor/discussions
     about: Ask how something works, or propose an idea before it becomes an issue.
   - name: Security vulnerability
-    url: https://github.com/Selleo/mentingo/security/advisories/new
+    url: https://github.com/MASolutionExpert/OrganTutor/security/advisories/new
     about: Report privately. Please do not open a public issue.
-  - name: Commercial support, hosting or implementation
-    url: https://selleo.com/lms-software-development
-    about: Managed hosting, a branded instance in 7 days, or custom work on top of OrganTutor.
+  - name: Commercial support
+    url: https://github.com/MASolutionExpert/OrganTutor/discussions/categories/commercial-support
+    about: Managed hosting, implementation, or custom work on top of OrganTutor.
